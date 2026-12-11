@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableTap – Menu and online ordering (demo)</title>
+<meta name="description" content="TableTap is a demo restaurant ordering website. Browse the menu, build a cart and place a simulated order.">
+<meta name="theme-color" content="#fbf4e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b9502c'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%23fbf4e8' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+<div class="demo-bar">Demo website: orders are simulated and are not sent to a real restaurant. No payment is taken.</div>
+
+<header class="head">
+  <div class="wrap head-in">
+    <a class="logo" href="#top">TableTap</a>
+    <nav aria-label="Sections">
+      <a href="#popular">Popular</a><a href="#menu">Menu</a><a href="#visit">Hours &amp; location</a>
+    </nav>
+    <button class="cart-btn" data-a="open-cart" aria-label="Open cart">
+      Cart <span class="count" id="count" aria-live="polite">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="kicker">Casual dining, made fresh daily</p>
+        <h1>Warm plates, made for sharing.</h1>
+        <p class="lead">Wood-fired pizza, stacked burgers and slow-cooked classics. Browse the menu and build your order in a few taps.</p>
+        <div class="cta"><a class="btn primary" href="#menu">Order now</a><a class="btn" href="#visit">Hours &amp; location</a></div>
+        <p class="open-now"><span id="openPill" class="pill"></span> <span id="openTxt"></span></p>
+      </div>
+      <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="popular" class="wrap sect">
+    <h2>Popular dishes</h2>
+    <p class="sub">The plates our regulars come back for.</p>
+    <div class="grid" id="popGrid"></div>
+  </section>
+
+  <section id="menu" class="wrap sect">
+    <h2>Menu</h2>
+    <div class="filters">
+      <label class="sr" for="q">Search the menu</label>
+      <input id="q" type="search" placeholder="Search dishes…" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+    </div>
+    <p class="sub" id="resultTxt" aria-live="polite"></p>
+    <div id="menuOut"></div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap visit-in">
+      <div>
+        <h2>Opening hours</h2>
+        <ul class="hours" id="hours"></ul>
+      </div>
+      <div>
+        <h2>Find us</h2>
+        <address>12 Saffron Lane, Old Market Quarter<br>Sample City, 000000<br>Phone: 00000 00000 (fictional)</address>
+        <p class="sub">TableTap is a fictional restaurant created for demonstration. The address and phone number are placeholders.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">TableTap is a demonstration website. Orders placed here are simulated and are never sent to a restaurant.</div></footer>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="dhead"><h2 id="cartTitle">Your order</h2><button class="x" data-a="close" aria-label="Close cart">×</button></div>
+  <div id="cartBody" class="dbody"></div>
+  <div id="cartFoot" class="dfoot"></div>
+</dialog>
+
+<dialog id="co" aria-labelledby="coTitle">
+  <div class="dhead"><h2 id="coTitle">Checkout</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
+  <div id="coBody" class="dbody"></div>
+</dialog>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
